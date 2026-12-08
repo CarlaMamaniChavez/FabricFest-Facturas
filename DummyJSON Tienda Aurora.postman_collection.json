@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "DummyJSON Tienda Aurora",
+    "description": "Peticiones de prueba a la API pública de DummyJSON para el taller de Microsoft Fabric. Productos del catálogo de hogar y comentarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "https://dummyjson.com" },
+    { "key": "idProducto", "value": "47" },
+    { "key": "idComentario", "value": "1" },
+    { "key": "idPost", "value": "1" }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Respuesta 200', function () { pm.response.to.have.status(200); });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "1 Todos los productos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products?limit=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [{ "key": "limit", "value": "0", "description": "0 devuelve todos los productos" }]
+            }
+          }
+        },
+        {
+          "name": "2 Un producto por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/{{idProducto}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "{{idProducto}}"]
+            }
+          }
+        },
+        {
+          "name": "3 Lista de categorías",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/category-list",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category-list"]
+            }
+          }
+        },
+        {
+          "name": "4 Muebles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/category/furniture",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category", "furniture"]
+            }
+          }
+        },
+        {
+          "name": "5 Decoración",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/category/home-decoration",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category", "home-decoration"]
+            }
+          }
+        },
+        {
+          "name": "6 Cocina",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/category/kitchen-accessories?limit=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category", "kitchen-accessories"],
+              "query": [{ "key": "limit", "value": "0" }]
+            }
+          }
+        },
+        {
+          "name": "7 Catálogo con campos seleccionados",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products?limit=0&select=id,title,category,price,discountPercentage,sku,stock,rating",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                { "key": "limit", "value": "0" },
+                { "key": "select", "value": "id,title,category,price,discountPercentage,sku,stock,rating" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "8 Reseñas de productos de cocina",
+          "request": {
+            "method": "GET",
+            "description": "Cada producto trae su arreglo reviews con calificación, comentario, fecha y cliente. Son los comentarios sobre productos.",
+            "url": {
+              "raw": "{{baseUrl}}/products/category/kitchen-accessories?limit=0&select=id,title,reviews",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "category", "kitchen-accessories"],
+              "query": [
+                { "key": "limit", "value": "0" },
+                { "key": "select", "value": "id,title,reviews" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "9 Buscar productos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/products/search?q=lamp",
+              "host": ["{{baseUrl}}"],
+              "path": ["products", "search"],
+              "query": [{ "key": "q", "value": "lamp" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comentarios",
+      "item": [
+        {
+          "name": "1 Todos los comentarios",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/comments?limit=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["comments"],
+              "query": [{ "key": "limit", "value": "0" }]
+            }
+          }
+        },
+        {
+          "name": "2 Un comentario por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/comments/{{idComentario}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["comments", "{{idComentario}}"]
+            }
+          }
+        },
+        {
+          "name": "3 Comentarios paginados",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/comments?limit=10&skip=10&select=body,postId,likes",
+              "host": ["{{baseUrl}}"],
+              "path": ["comments"],
+              "query": [
+                { "key": "limit", "value": "10" },
+                { "key": "skip", "value": "10" },
+                { "key": "select", "value": "body,postId,likes" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "4 Comentarios de un post",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/comments/post/{{idPost}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["comments", "post", "{{idPost}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
